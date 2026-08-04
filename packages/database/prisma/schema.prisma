@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  properties Property[]
+  services   Service[]
+}
+
+enum Role {
+  USER
+  AGENT
+  BUILDER
+  ADMIN
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  price       Float
+  type        PropertyType
+  status      PropertyStatus
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  images      String[]
+  bedrooms    Int?
+  bathrooms   Int?
+  area        Float?
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum PropertyType {
+  BUY
+  RENT
+  SELL
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  SOLD
+  RENTED
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  type        ServiceType
+  description String
+  status      ServiceStatus @default(PENDING)
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum ServiceType {
+  HOME_LOAN
+  CONSTRUCTION
+  INTERIOR_DESIGN
+  PLUMBING
+  ELECTRICAL
+}
+
+enum ServiceStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model Blog {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  imageUrl  String?
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Advertisement {
+  id        String   @id @default(uuid())
+  title     String
+  imageUrl  String
+  link      String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
