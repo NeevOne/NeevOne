@@ -28,7 +28,7 @@ enum Role {
 }
 
 model Property {
-  id          String   @id @default(uuid())
+  id          String         @id @default(uuid())
   title       String
   description String
   price       Float
@@ -43,11 +43,18 @@ model Property {
   bathrooms   Int?
   area        Float?
 
-  userId      String
-  user        User     @relation(fields: [userId], references: [id])
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // ⚡ Bolt: Adding indexes to foreign keys and heavily queried fields
+  // converts O(N) full table scans to O(log N) lookups, greatly improving read performance
+  @@index([userId])
+  @@index([city])
+  @@index([type])
+  @@index([status])
 }
 
 enum PropertyType {
@@ -63,16 +70,19 @@ enum PropertyStatus {
 }
 
 model Service {
-  id          String   @id @default(uuid())
+  id          String        @id @default(uuid())
   type        ServiceType
   description String
   status      ServiceStatus @default(PENDING)
 
-  userId      String
-  user        User     @relation(fields: [userId], references: [id])
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // ⚡ Bolt: Indexing foreign key to prevent full table scans when fetching user's services
+  @@index([userId])
 }
 
 enum ServiceType {
