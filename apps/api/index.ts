@@ -4,6 +4,13 @@ import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import swaggerJsDoc from 'swagger-jsdoc';
 
+import authRoutes from './src/routes/auth.routes';
+import propertiesRoutes from './src/routes/properties.routes';
+import servicesRoutes from './src/routes/services.routes';
+import usersRoutes from './src/routes/users.routes';
+import blogsRoutes from './src/routes/blogs.routes';
+import adsRoutes from './src/routes/ads.routes';
+
 dotenv.config();
 
 const app = express();
@@ -46,10 +53,13 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'NeevOne API is running' });
 });
 
-// Placeholder routes
-app.get('/api/properties', (req, res) => {
-  res.json({ data: [] });
-});
+// Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/properties', propertiesRoutes);
+app.use('/api/services', servicesRoutes);
+app.use('/api/users', usersRoutes);
+app.use('/api/blogs', blogsRoutes);
+app.use('/api/ads', adsRoutes);
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
