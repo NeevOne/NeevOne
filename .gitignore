@@ -1,2 +1,15 @@
 node_modules/
-node_modules/
+dist/
+build/
+.next/
+coverage/
+.env
+*.log
+.DS_Store
+apps/mobile/.dart_tool/
+apps/mobile/build/
+apps/mobile/.pub-cache/
+apps/mobile/.pub/
+.agents/
+.claude/
+.windsurf/
